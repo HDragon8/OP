@@ -34,6 +34,9 @@ popd
 sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261212" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
 sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
+# Modify default IP
+sed -i 's/192.168.100.1/192.168.100.5/g' package/base-files/files/bin/config_generate
+
 ### 测试修复 openclash 中文显示 ###
 rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
 
