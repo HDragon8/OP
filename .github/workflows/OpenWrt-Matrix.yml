@@ -352,7 +352,7 @@ jobs:
           replacesArtifacts: true
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: ./artifact/*.zip
-          bodyPath: ${{ env.RELEASE_NOTES_FILE }}
+          bodyFile: ${{ env.RELEASE_NOTES_FILE }}
 
       - name: Print Disk Space After
         run: df -h
