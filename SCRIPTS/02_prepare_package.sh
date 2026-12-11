@@ -1,18 +1,9 @@
 #!/bin/bash
 clear
 
-### 基础部分 ###
-# 使用 O2 级别的优化
-#sed -i 's/Os/O2/g' include/target.mk
 # 更新 Feeds
 ./scripts/feeds update -a
 ./scripts/feeds install -a
-
-# 移除 SNAPSHOT 标签
-#sed -i 's,-SNAPSHOT,,g' include/version.mk
-#sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
-#sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
-#sed -i 's/;)\s*\\/; \\/' include/feeds.mk
 
 ### Add luci-app-turboacc ###
 #curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
@@ -26,25 +17,26 @@ clear
 #git clone https://github.com/sbwml/packages_lang_golang -b 27.x feeds/packages/lang/golang
 
 # apk
-#pushd feeds/luci
-#wget -qO- https://github.com/sbwml/r4s_build_script/raw/refs/heads/master/openwrt/patch/luci/applications/luci-app-package-manager/0001-luci-app-package-manager-support-installing-uploaded.patch | patch -p1
-#popd
+pushd feeds/luci
+wget -qO- https://github.com/sbwml/r4s_build_script/raw/refs/heads/master/openwrt/patch/luci/applications/luci-app-package-manager/0001-luci-app-package-manager-support-installing-uploaded.patch | patch -p1
+popd
 
 # Build date and add date prefix
-#sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261212" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
-sed -i '/sed -i "\/log-facility\/d" "\/etc\/dnsmasq.conf"/i sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261212'\''" >> /etc/os-release' package/noodles/A-default-settings/files/99-default-settings
+sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261212" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
 sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
 # Modify default IP
-#sed -i 's/192.168.100.1/192.168.100.5/g' package/base-files/files/bin/config_generate
-#sed -i 's/noodles/IPTV/g' package/base-files/files/bin/config_generate
+sed -i 's/192.168.100.1/192.168.100.5/g' package/base-files/files/bin/config_generate
+sed -i 's/noodles/IPTV/g' package/base-files/files/bin/config_generate
+
+# 注释默认主题
+sed -i '/uci set luci.main.mediaurlbase=/s/^/#/' package/noodles/A-default-settings/files/zzz-default-settings
+sed -i '/uci set luci.main.lang=auto/s/^/#/' package/noodles/A-default-settings/files/zzz-default-settings
+sed -i '/uci commit luci/s/^/#/' package/noodles/A-default-settings/files/zzz-default-settings
+
 ### 测试修复 openclash 中文显示 ###
 #rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
 
-### 最后的收尾工作 ###
-# Lets Fuck
-#mkdir -p package/base-files/files/usr/bin
-#cp -rf ../OpenWrt-Add/core/tools/clean-overlay.sh ./package/base-files/files/usr/bin/fuck
 # 生成默认配置及缓存
 rm -rf .config
 
