@@ -3,15 +3,16 @@ clear
 
 # 更新 Feeds
 echo 'src-git noodles8 https://github.com/HDragon8/OpenWrt-Add;OP25' >>feeds.conf.default
+sed -i 's/^src-git helloworld/#&/' feeds.conf.default
 
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
 # 移除 SNAPSHOT 标签
-sed -i 's,-SNAPSHOT,,g' include/version.mk
-sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
-sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
-sed -i 's/;)\s*\\/; \\/' include/feeds.mk
+#sed -i 's,-SNAPSHOT,,g' include/version.mk
+#sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
+#sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
+#sed -i 's/;)\s*\\/; \\/' include/feeds.mk
 
 ### Add luci-app-turboacc ###
 #curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
@@ -19,8 +20,8 @@ sed -i 's/;)\s*\\/; \\/' include/feeds.mk
 ##更换noodles files
 rm -rf ./feeds/noodles8/apps/autocore-arm
 cp -rf ../PATCH/noodles/banner ./package/base-files/files/etc/
-cp -rf ../PATCH/noodles/index.htm ./package/lean/autocore/files/x86/
-cp -rf ../PATCH/noodles/10_system.js ./feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/
+#cp -rf ../PATCH/noodles/index.htm ./package/lean/autocore/files/x86/
+#cp -rf ../PATCH/noodles/10_system.js ./feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/
 
 ### Del PKG 部分 ###
 #rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
