@@ -21,7 +21,8 @@ sed -i 's/^src-git helloworld/#&/' feeds.conf.default
 rm -rf ./feeds/noodles8/apps/autocore-arm
 cp -rf ../PATCH/noodles/banner ./package/base-files/files/etc/
 #cp -rf ../PATCH/noodles/index.htm ./package/lean/autocore/files/x86/
-#cp -rf ../PATCH/noodles/10_system.js ./feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/
+cp -rf ../PATCH/noodles/10_system.js ./feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/
+cp -rf ../PATCH/noodles/30-sysinfo.sh ./package/base-files/files/etc/profile.d/
 
 ### Del PKG 部分 ###
 #rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
@@ -40,9 +41,15 @@ cp -rf ../PATCH/noodles/banner ./package/base-files/files/etc/
 #sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261212" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
 sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
-# Modify default IP
+# noodles's Modify
 sed -i 's/192.168.1.1/192.168.100.251/g' package/base-files/luci/bin/config_generate
 sed -i 's/LEDE/noodles251/g' package/base-files/luci/bin/config_generate
+sed -i 's/192.168.1.1/192.168.100.251/g' package/base-files/files/bin/config_generate
+sed -i 's/LEDE/noodles251/g' package/base-files/files/bin/config_generate
+
+sed -i 's/LEDE/noodlesOS/g' package/lean/default-settings/files/zzz-default-settings
+sed -i '/sed -i '\''\/log-facility\/d'\'' \/etc\/dnsmasq.conf/i\sed -i '\''s\/^NAME=.*/NAME="noodlesOS"\/'\'' \/etc\/os-release\nsed -i '\''s\/^BUILD_ID=.*/BUILD_ID="R@BUILD_DATE@"\/'\'' \/etc\/os-release' package/lean/default-settings/files/zzz-default-settings
+
 
 ### 测试修复 openclash 中文显示 ###
 rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
