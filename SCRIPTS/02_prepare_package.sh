@@ -23,6 +23,7 @@ cp -rf ../PATCH/noodles/banner ./package/base-files/files/etc/
 #cp -rf ../PATCH/noodles/index.htm ./package/lean/autocore/files/x86/
 cp -rf ../PATCH/noodles/10_system.js ./feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/
 cp -rf ../PATCH/noodles/30-sysinfo.sh ./package/base-files/files/etc/profile.d/
+cp -rf ../PATCH/noodles/cpuinfo ./package/lean/autocore/files/x86/sbin/
 
 ### Del PKG 部分 ###
 #rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
