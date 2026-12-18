@@ -8,15 +8,6 @@ sed -i 's/^src-git helloworld/#&/' feeds.conf.default
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
-# 移除 SNAPSHOT 标签
-#sed -i 's,-SNAPSHOT,,g' include/version.mk
-#sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
-#sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
-#sed -i 's/;)\s*\\/; \\/' include/feeds.mk
-
-### Add luci-app-turboacc ###
-#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
-
 ## 更换noodles files ##
 rm -rf ./feeds/noodles8/apps/autocore-arm
 cp -rf ../PATCH/noodles/banner ./package/base-files/files/etc/

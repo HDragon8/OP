@@ -214,20 +214,6 @@ jobs:
         run: |
           cp -rf ../SEED/${{ env.seed }}/config.seed .config
 
-#      - name: Convert Translation
-#        working-directory: ${{ github.workspace }}/openwrt
-#        run: |
-#          /bin/bash 03_convert_translation.sh
-#      - name: Add ACL
-#        working-directory: ${{ github.workspace }}/openwrt
-#        run: |
-#          /bin/bash 05_create_acl_for_luci.sh -a
-#      - name: Fix Permissions
-#        working-directory: ${{ github.workspace }}/openwrt
-#        run: |
-#          sudo -E chmod -R 755 ./08_fix_permissions.sh
-#          /bin/bash 08_fix_permissions.sh
-
       - name: Make Config
         working-directory: ${{ github.workspace }}/openwrt
         run: |
@@ -317,7 +303,7 @@ jobs:
           gzip -d *.gz || true
           gzip --best *.img
           ls -Ahl
-          sha256sum noodlesos*${{ env.sha_match }}* | tee ${{ env.artifact_prefix }}-$(date +%Y-%m-%d)-${{ env.latest_release }}.sha256sum
+          sha256sum openwrt*${{ env.sha_match }}* | tee ${{ env.artifact_prefix }}-$(date +%Y-%m-%d)-${{ env.latest_release }}.sha256sum
           #zip ${{ env.artifact_prefix }}-$(date +%Y-%m-%d)-${{ env.latest_release }}-ext4.zip ${{ env.ext4_zip }}
           zip ${{ env.artifact_prefix }}-$(date +%Y-%m-%d)-${{ env.latest_release }}-sfs.zip ${{ env.sfs_zip }}
           ls -Ahl

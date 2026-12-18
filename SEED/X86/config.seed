@@ -11,23 +11,6 @@ CONFIG_KERNEL_BUILD_DOMAIN="Debian13"
 CONFIG_KERNEL_BUILD_USER="noodles"
 # CONFIG_TARGET_ROOTFS_EXT4FS is not set
 
-#CONFIG_IMAGEOPT=y
-#CONFIG_VERSIONOPT=y
-#CONFIG_VERSION_BUG_URL=""
-#CONFIG_VERSION_CODE="R261212"
-#CONFIG_VERSION_CODE_FILENAMES=y
-#CONFIG_VERSION_DIST="noodlesOS"
-#CONFIG_VERSION_FILENAMES=y
-#CONFIG_VERSION_FIRMWARE_URL=""
-#CONFIG_VERSION_HOME_URL=""
-#CONFIG_VERSION_HWREV=""
-#CONFIG_VERSION_MANUFACTURER="noodles"
-#CONFIG_VERSION_MANUFACTURER_URL=""
-#CONFIG_VERSION_NUMBER="25.12.6"
-#CONFIG_VERSION_PRODUCT=""
-#CONFIG_VERSION_REPO="https://downloads.openwrt.org/releases/25.12.6"
-#CONFIG_VERSION_SUPPORT_URL=""
-
 ### APPLICATION ###
 ##CONFIG_PACKAGE_A-default-settings=y
 ## CONFIG_PACKAGE_addition-trans-zh=y
@@ -42,14 +25,14 @@ CONFIG_PACKAGE_luci-app-arpbind=y
 CONFIG_PACKAGE_luci-app-taskplan=y
 CONFIG_PACKAGE_luci-app-mosdns=y
 ## CONFIG_PACKAGE_luci-app-nikki=y
-CONFIG_PACKAGE_luci-app-openclash=y
+## CONFIG_PACKAGE_luci-app-openclash=y
 CONFIG_PACKAGE_luci-app-ramfree=y
 CONFIG_PACKAGE_luci-app-upnp=y
 CONFIG_PACKAGE_luci-app-services-wolplus=y
 ## CONFIG_PACKAGE_luci-app-oaf=y
 CONFIG_PACKAGE_luci-app-bandix=y
 
-##CONFIG_PACKAGE_luci-app-argon-config=y
+## CONFIG_PACKAGE_luci-app-argon-config=y
 CONFIG_PACKAGE_luci-app-autoreboot=y
 CONFIG_PACKAGE_luci-app-control-timewol=y
 CONFIG_PACKAGE_luci-app-ddnsto=y
