@@ -311,8 +311,8 @@ jobs:
       - name: Set release tag and name
         id: set_release_vars
         run: |
-          echo "TAG=${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
-          echo "NAME=noodlesOS-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+          echo "TAG=LEDE-${{ env.latest_release }}" >> $GITHUB_OUTPUT
+          echo "NAME=LEDE-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
         shell: bash
 
       - name: Load release notes from SCRIPTS/OS_release
