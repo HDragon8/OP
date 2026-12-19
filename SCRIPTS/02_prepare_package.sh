@@ -43,7 +43,7 @@ sed -i 's/LEDE/noodles/g' package/base-files/luci/bin/config_generate
 sed -i 's/192.168.1.1/192.168.100.2/g' package/base-files/files/bin/config_generate
 sed -i 's/LEDE/noodles/g' package/base-files/files/bin/config_generate
 
-sed -i 's/luci-compat/luci/g' package/lean/default-settings/Makefile
+#sed -i 's/luci-compat/luci/g' package/lean/default-settings/Makefile
 sed -i 's/LEDE/noodlesOS/g' package/lean/default-settings/files/zzz-default-settings
 sed -i '/sed -i '\''\/log-facility\/d'\'' \/etc\/dnsmasq.conf/i\sed -i '\''s\/^NAME=.*/NAME="noodlesOS"\/'\'' \/etc\/os-release\nsed -i '\''s\/^BUILD_ID=.*/BUILD_ID="R@BUILD_DATE@"\/'\'' \/etc\/os-release' package/lean/default-settings/files/zzz-default-settings
 
