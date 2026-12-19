@@ -311,7 +311,7 @@ jobs:
       - name: Set release tag and name
         id: set_release_vars
         run: |
-          echo "TAG=${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+          echo "TAG=IPTV-${{ env.latest_release }}" >> $GITHUB_OUTPUT
           echo "NAME=IPTV-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
         shell: bash
 
