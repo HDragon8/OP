@@ -24,9 +24,7 @@ CONFIG_VERSION_REPO="https://downloads.openwrt.org/releases/25.12.6"
 CONFIG_VERSION_SUPPORT_URL=""
 
 ## apk
-##CONFIG_PACKAGE_luci-compat=y
 CONFIG_PACKAGE_autocore-x86=y
-CONFIG_LUCI_LANG_zh_Hans=y
 CONFIG_PACKAGE_qemu-ga=y
 CONFIG_PACKAGE_luci-mod-dashboard=y
 
